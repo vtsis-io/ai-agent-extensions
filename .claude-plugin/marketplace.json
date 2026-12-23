@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "vtsis-plugins",
   "metadata": {
-    "description": "Plugins compartilhados do time — padrões de projeto (project-starter) e provisionamento de infraestrutura AWS (iac-provision)."
+    "description": "Plugins compartilhados do time — brainstorm, PRD/TRD/ADR, padrões de projeto (project-starter) e provisionamento de infraestrutura AWS (iac-provision)."
   },
   "owner": {
     "name": "Roberto Trevisan",
@@ -12,7 +12,7 @@
     {
       "name": "project-starter",
       "description": "Padrões do time para iniciar projetos: estrutura de repositório com submodule devops, AGENTS.md, documentação (TRD/ADR/PRD), regras invariantes e defaults de plataforma por perfil de deploy.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": {
         "name": "Roberto Trevisan",
         "email": "trevisan@gmail.com"
@@ -32,6 +32,40 @@
       "source": "./plugins/iac-provision",
       "category": "infrastructure",
       "tags": ["terraform", "terragrunt", "aws", "iac"]
+    },
+    {
+      "name": "uso-geral",
+      "description": "Skill brainstorm: maturação de ideias e levantamento de requisitos antes de especificar ou implementar.",
+      "author": {
+        "name": "Fabricio Veronez"
+      },
+      "homepage": "https://github.com/fabricioveronez/harness-publico",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/fabricioveronez/harness-publico.git",
+        "path": "plugins/uso-geral",
+        "ref": "main",
+        "sha": "a568977eab62829d40ce689df0ae0278c3063bcd"
+      },
+      "category": "productivity",
+      "tags": ["brainstorm", "requirements", "planning"]
+    },
+    {
+      "name": "spec-driven-development",
+      "description": "Skills escrever-prd (PRDs em docs/prds) e escrever-trd (TRD em docs/trd.md e ADRs em docs/adrs).",
+      "author": {
+        "name": "Fabricio Veronez"
+      },
+      "homepage": "https://github.com/fabricioveronez/harness-publico",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/fabricioveronez/harness-publico.git",
+        "path": "plugins/spec-driven-development",
+        "ref": "main",
+        "sha": "a568977eab62829d40ce689df0ae0278c3063bcd"
+      },
+      "category": "productivity",
+      "tags": ["prd", "trd", "adr", "documentation"]
     }
   ]
 }
