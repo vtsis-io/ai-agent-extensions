@@ -51,9 +51,13 @@ registradas.
 
 ### Documentação
 
-- `docs/trd.md` e ADRs: skill `escrever-trd` (Modo Decision para ADR).
+- Ideia ainda imatura: skill `brainstorm` antes do PRD (opcional).
 - `docs/prds/`: skill `escrever-prd`.
-- Changes de implementação: OpenSpec em `openspec/changes/`.
+- `docs/trd.md` e ADRs: skill `escrever-trd` (Modo Decision para ADR).
+- Changes de implementação: OpenSpec em `openspec/changes/`. Onde as skills acima citarem
+  `sdd-especificar`, SPEC, PLAN, TASKS ou `.sdd/`, use o OpenSpec — esse fluxo não é adotado aqui.
+- As skills vêm do marketplace `vtsis-plugins`: `brainstorm` no plugin `uso-geral`; `escrever-prd` e
+  `escrever-trd` no `spec-driven-development`. Se faltar alguma, indique a instalação do plugin.
 
 ### Regras invariantes
 

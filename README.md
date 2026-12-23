@@ -10,6 +10,14 @@ disponíveis:
 - **iac-provision** — provisiona infraestrutura AWS (Terraform + Terragrunt) seguindo os
   padrões já estabelecidos no repositório do projeto (Lambda, API Gateway, SQS, Cognito,
   EventBridge, etc.).
+- **uso-geral** — skill `brainstorm`: amadurece a ideia e levanta requisitos antes de
+  especificar ou implementar. *(externo)*
+- **spec-driven-development** — skills `escrever-prd` (PRDs em `docs/prds/`) e `escrever-trd`
+  (TRD em `docs/trd.md` e, no Modo Decision, ADRs em `docs/adrs/`). *(externo)*
+
+Fluxo típico: `brainstorm` → `escrever-prd` → `escrever-trd` (TRD e ADRs) → OpenSpec. As skills
+externas citam o `sdd-especificar`, que não faz parte deste marketplace; aqui essa etapa é o
+OpenSpec, conforme o `project-starter`.
 
 ## Instalação
 
@@ -19,6 +27,8 @@ Em cada máquina:
 /plugin marketplace add vtsis-io/ai-agent-extensions
 /plugin install project-starter@vtsis-plugins
 /plugin install iac-provision@vtsis-plugins
+/plugin install uso-geral@vtsis-plugins
+/plugin install spec-driven-development@vtsis-plugins
 ```
 
 Depois de instalado, os skills disparam automaticamente quando o Claude Code identificar
@@ -50,6 +60,15 @@ plugins/
         evals/
           evals.json
 ```
+
+## Plugins externos
+
+`uso-geral` e `spec-driven-development` são de Fabricio Veronez
+([harness-publico](https://github.com/fabricioveronez/harness-publico)). O repositório de origem
+não declara licença, então o conteúdo não é copiado para cá: o `marketplace.json` aponta para ele
+(`git-subdir`) com o commit fixado em `sha`. Para atualizar, revise o diff na origem e troque o
+`sha` das duas entradas via PR. Confira se a versão no `plugin.json` de origem também mudou: é ela
+que identifica o plugin instalado, e sem mudança as máquinas podem não receber o conteúdo novo.
 
 ## Evoluindo os padrões
 

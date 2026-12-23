@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0
+
+- Novos plugins externos, de `fabricioveronez/harness-publico`, referenciados por `git-subdir` com
+  commit fixado (`a568977`): `uso-geral` (skill `brainstorm`) e `spec-driven-development` (skills
+  `escrever-prd` e `escrever-trd`, esta também para ADRs). O `project-starter` já indicava
+  `escrever-prd` e `escrever-trd`, que agora são instaláveis por este marketplace.
+- `project-starter` 0.2.1: inclui o `brainstorm` como etapa opcional antes do PRD, indica os plugins
+  de origem das skills de documentação e define o OpenSpec no lugar do fluxo `sdd-especificar`.
+
 ## 0.3.0
 
 - `project-starter` 0.2.0: skill reescrito em três camadas — obrigatório (estrutura de repo,
