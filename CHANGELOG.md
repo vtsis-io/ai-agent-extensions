@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0
+
+- `project-starter` 0.3.0:
+  - Nova referência `agentes-de-ia.md`: onde rodar, regras obrigatórias (limites, tools, falhas,
+    privacidade, avaliação) e o que fica no TRD. Soma-se a qualquer perfil de deploy.
+  - Python liberado sem ADR para agentes de IA; nos demais casos continua exigindo ADR.
+  - Perfil container detalhado, com ECS e Kubernetes aceitos: imagem, saúde, encerramento, escala e
+    permissões. Powertools passa a ser o logger padrão só na Lambda.
+  - Corrigido o formato da tag de release: `vX.Y.Z-rcNN`, o que os pipelines do `devops` aceitam.
+
 ## 0.4.0
 
 - Novos plugins externos, de `fabricioveronez/harness-publico`, referenciados por `git-subdir` com

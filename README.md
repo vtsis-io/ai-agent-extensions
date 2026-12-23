@@ -5,7 +5,8 @@ disponíveis:
 
 - **project-starter** — padrões do time para iniciar projetos: estrutura de repositório com
   o submodule `devops`, convenção `AGENTS.md`, documentação (TRD, ADRs, PRDs, OpenSpec),
-  regras invariantes e defaults de plataforma por perfil de deploy. Framework, ORM e
+  regras invariantes, defaults de plataforma por perfil de deploy e regras para agentes de
+  IA. Framework, ORM e
   estrutura interna de pastas ficam no TRD de cada projeto.
 - **iac-provision** — provisiona infraestrutura AWS (Terraform + Terragrunt) seguindo os
   padrões já estabelecidos no repositório do projeto (Lambda, API Gateway, SQS, Cognito,
@@ -48,6 +49,7 @@ plugins/
         SKILL.md                  # obrigatório (repo, AGENTS.md, docs, regras) + defaults + livre
         references/
           perfis-de-deploy.md     # Lambda TS, Lambda Python, SPA estática, container
+          agentes-de-ia.md        # regras para agentes, somadas a qualquer perfil
   iac-provision/
     .claude-plugin/
       plugin.json

@@ -1,6 +1,6 @@
 ---
 name: project-starter
-description: Padrões do time para iniciar ou estruturar um projeto — estrutura de repositório com o submodule devops, convenção AGENTS.md, documentação (TRD, ADRs, PRDs, OpenSpec), regras invariantes e defaults de plataforma por perfil de deploy (Lambda TypeScript, Lambda Python, SPA estática, container). Use ao iniciar um projeto novo, montar a estrutura de um repositório, escolher linguagem, runtime ou perfil de deploy, ou quando o escrever-trd precisar dos defaults do time. Não decide framework de UI, ORM nem estrutura interna de pastas — isso é do TRD de cada projeto.
+description: Padrões do time para iniciar ou estruturar um projeto — estrutura de repositório com o submodule devops, convenção AGENTS.md, documentação (TRD, ADRs, PRDs, OpenSpec), regras invariantes e defaults de plataforma por perfil de deploy (Lambda TypeScript, Lambda Python, SPA estática, container), com regras para agentes de IA. Use ao iniciar um projeto novo, montar a estrutura de um repositório, escolher linguagem, runtime ou perfil de deploy, incluir um agente de IA ou LLM no projeto, ou quando o escrever-trd precisar dos defaults do time. Não decide framework de UI, ORM nem estrutura interna de pastas — isso é do TRD de cada projeto.
 ---
 
 # Project Starter
@@ -62,11 +62,12 @@ registradas.
 ### Regras invariantes
 
 - **Commits:** Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`...).
-- **Release:** tag `vX.Y.Z` dispara o pipeline do `devops` (UAT → PRD com aprovação).
+- **Release:** tag `vX.Y.Z-rcNN` (ex.: `v1.2.0-rc01`) dispara o pipeline do `devops` (UAT → PRD com
+  aprovação). O pipeline recusa outros formatos.
 - **Segredos:** em runtime, só no SSM Parameter Store. `.env` apenas para dev local, com
   `.env.example` versionado. Nenhum segredo no repositório.
-- **Logs:** estruturados, via Powertools Logger da linguagem. Nunca conteúdo sensível nem dado
-  pessoal completo (telefone, e-mail, documento).
+- **Logs:** estruturados em JSON; na Lambda, via Powertools Logger da linguagem. Nunca conteúdo
+  sensível nem dado pessoal completo (telefone, e-mail, documento).
 - **Dev local:** `docker-compose.yml` para as dependências (banco, emuladores) quando houver.
   `Dockerfile` da aplicação só no perfil container.
 - **Qualidade:** lint, formatação e testes passam antes do commit e no pipeline.
@@ -76,17 +77,22 @@ registradas.
 Escolha um perfil por unidade deployável — um repo pode ter mais de um (ex.: SPA + API em Lambda).
 Os perfis e seus defaults estão em `references/perfis-de-deploy.md`; leia antes de propor a stack.
 
+Combinações comuns: front + Lambdas (SPA estática + Lambda TypeScript) e front + API em containers (SPA
+estática + container). Qualquer uma pode ter agentes de IA: nesse caso, leia também
+`references/agentes-de-ia.md`, que traz as regras obrigatórias e libera Python para o agente sem ADR.
+
 Defaults comuns a todo código TypeScript: strict mode, `any` só com justificativa, pnpm (com workspaces
 quando houver mais de um app), ESLint + Prettier, Vitest, nada de `console.log` em produção.
 
 ## 3. Livre — decidido no TRD do projeto
 
 Framework de UI e de API, estado, formulários, ORM ou query builder, banco de dados, autenticação,
-estrutura interna de pastas. O TRD registra a escolha e o motivo; este skill não prescreve.
+modelo e framework de agentes, estrutura interna de pastas. O TRD registra a escolha e o motivo; este skill
+não prescreve.
 
 ## Ao iniciar um projeto
 
-1. Identifique o(s) perfil(is) de deploy.
+1. Identifique o(s) perfil(is) de deploy e se haverá agentes de IA.
 2. Crie a estrutura obrigatória (repo, `AGENTS.md` + `CLAUDE.md`, `docs/`, submodule `devops`).
 3. Escreva o TRD com o `escrever-trd`, partindo dos defaults do perfil. Desvio dos defaults vira ADR.
 4. Pipeline e IaC: no `devops`, seguindo `devops/AGENTS.md`.
